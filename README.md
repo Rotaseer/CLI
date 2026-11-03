@@ -1,0 +1,2 @@
+# CLI
+Rotaseer CLI Tool
