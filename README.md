@@ -1,5 +1,12 @@
 # Rotaseer CLI
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/logo-dark.svg">
+    <img src="docs/brand/logo.svg" alt="Rotaseer" width="320">
+  </picture>
+</p>
+
 The `rotaseer` command line tool. It encrypts the values of YAML, JSON and dotenv files with age keys, like sops, turns External Secrets Operator manifests into Rotaseer manifests, and lists and writes versions of remote secrets through a Rotaseer source.
 
 The controller and the server that run in the cluster are not part of this repo.
