@@ -55,7 +55,7 @@ jobs:
         run: |
           git tag "${{ steps.version.outputs.tag }}"
           git push origin "${{ steps.version.outputs.tag }}"
-      - uses: actions/setup-go@v6
+      - uses: actions/setup-go@v7
         if: steps.head.outputs.skip != 'true'
         with:
           go-version: "1.26.x"
