@@ -37,6 +37,9 @@ Remote stores:
   get-versions   List the versions of a remote key, without values
   put            Write a new version of a remote key
 
+Other:
+  version        Print the version of rotaseer
+
 Run "rotaseer <command> --help" for the flags of a command.
 `
 
@@ -56,6 +59,7 @@ func init() {
 		"convert":      {"Convert ESO manifests", runConvert},
 		"get-versions": {"List versions of a remote key", runGetVersions},
 		"put":          {"Write a remote key", runPut},
+		"version":      {"Print the version", runVersion},
 	}
 }
 
@@ -78,6 +82,8 @@ func Run(ctx context.Context, args []string, stdout, stderr io.Writer) int {
 	}
 	name := args[0]
 	switch name {
+	case "-v", "-version", "--version":
+		return runVersion(ctx, e, args[1:])
 	case "help", "-h", "-help", "--help":
 		if len(args) > 1 {
 			if c, ok := commands[args[1]]; ok {

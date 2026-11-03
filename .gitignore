@@ -2,3 +2,4 @@
 /rotaseer
 *.test
 *.out
+/dist/

@@ -74,6 +74,24 @@ func TestHelp(t *testing.T) {
 	}
 }
 
+func TestVersion(t *testing.T) {
+	defer func(v string) { Version = v }(Version)
+	Version = "v1.2.3"
+	for _, args := range [][]string{{"version"}, {"--version"}} {
+		r := run(t, args...)
+		if r.code != 0 || !strings.HasPrefix(r.stdout, "rotaseer v1.2.3 go") {
+			t.Errorf("%v: %+v", args, r)
+		}
+	}
+	if r := run(t, "version", "extra"); r.code != 2 || !strings.Contains(r.stderr, "takes no arguments") {
+		t.Fatalf("extra arg: %+v", r)
+	}
+	Version = ""
+	if r := run(t, "version"); r.code != 0 || !strings.HasPrefix(r.stdout, "rotaseer ") {
+		t.Fatalf("build info fallback: %+v", r)
+	}
+}
+
 func TestKeygen(t *testing.T) {
 	dir := t.TempDir()
 	keyFile, recipient := keygen(t, dir)

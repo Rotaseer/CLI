@@ -11,10 +11,16 @@ The controller and the server that run in the cluster are not part of this repo.
 
 ## Install
 
-You need Go 1.26.
+Download the archive for your platform from the [releases page](https://github.com/Rotaseer/CLI/releases), check it against `checksums.txt`, and put `rotaseer` on your `PATH`. There are builds for Linux, macOS and Windows on amd64 and arm64. The repo is private, so you need access to it. With the GitHub CLI:
 
 ```sh
-go install github.com/Rotaseer/CLI/cmd/rotaseer@latest
+gh release download --repo Rotaseer/CLI --pattern '*_linux_amd64.tar.gz' --pattern checksums.txt
+```
+
+Or install with Go 1.26. While the repo is private, Go has to fetch it with your git credentials and skip the public module proxy:
+
+```sh
+GOPRIVATE=github.com/Rotaseer/* go install github.com/Rotaseer/CLI/cmd/rotaseer@latest
 ```
 
 Or build from a clone:
@@ -32,6 +38,7 @@ go build -trimpath -ldflags="-s -w" -o ~/.local/bin/rotaseer ./cmd/rotaseer
 | `convert eso` | Turn SecretStore, ClusterSecretStore, ExternalSecret and ClusterExternalSecret manifests into Rotaseer manifests |
 | `get-versions` | List the versions of a remote key, without values |
 | `put` | Write a new version of a remote key |
+| `version` | Print the version of rotaseer |
 
 Run `rotaseer <command> --help` for the flags of a command. The full reference and the encrypted file format are in [docs/cli.md](docs/cli.md).
 
@@ -54,3 +61,9 @@ go test ./...
 ```
 
 `api/v1alpha1/testdata/crds` holds a copy of the Rotaseer CRDs. The tests check the Go types against it, so update it when the CRDs change.
+
+## Release
+
+Releases are automatic. CI runs gofmt, `go mod tidy`, `go vet`, govulncheck, `go test -race` and a GoReleaser snapshot build on every pull request. Every push to `main` runs CI, tags the next version and publishes a GitHub release with the binaries and checksums.
+
+The next version bumps the patch number. Put `[minor]` or `[major]` in a commit message (or the squash-merge title) to bump that part instead. The release workflow can also be run by hand from the Actions tab with a chosen bump.

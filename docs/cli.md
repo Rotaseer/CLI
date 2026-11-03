@@ -17,6 +17,9 @@ Migration:
 Remote stores:
   get-versions   List the versions of a remote key, without values
   put            Write a new version of a remote key
+
+Other:
+  version        Print the version of rotaseer
 ```
 
 Run `rotaseer <command> --help` for the flags of a command.
@@ -155,6 +158,12 @@ printf '{"username":"orders","password":"new-value"}' > new-value.json
 rotaseer put --source ClusterSecretSource/aws-prod --context prod -f new-value.json prod/orders-db
 rotaseer get-versions --source ClusterSecretSource/aws-prod --context prod prod/orders-db
 ```
+
+### version
+
+`rotaseer version`, or `rotaseer --version`
+
+Prints the version, the Go version it was built with, and the platform, like `rotaseer v0.2.0 go1.26.10 linux/amd64`. Release binaries get the version from the tag. A `go install ...@v0.2.0` build gets it from the module version, and a build from a clone prints `(devel)`.
 
 ## File format
 

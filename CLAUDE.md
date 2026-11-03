@@ -10,12 +10,20 @@ go vet ./...
 gofmt -l .
 go build -trimpath -ldflags="-s -w" -o ~/.local/bin/rotaseer ./cmd/rotaseer
 go test ./internal/convert -update   # refresh converter golden files, only for an intended output change
+goreleaser release --snapshot --clean --skip=publish   # what CI's build job runs, output in dist/
 ```
+
+## CI and releases
+
+- `.github/workflows/ci.yml` runs on pull requests and is called by the release workflow: gofmt, `go mod tidy` diff, `go vet`, govulncheck, `go test -race`, and a GoReleaser snapshot build.
+- `.github/workflows/release.yml` runs on every push to `main`. It calls CI, then `.github/scripts/next-version.sh` picks the next tag (patch, or minor or major when a commit since the last tag has `[minor]` or `[major]`; v0.2.0 when there are no tags), pushes it, and GoReleaser (`.goreleaser.yaml`) publishes the release. Do not push `v*` tags by hand. A re-run on a commit that is already tagged reuses its tag. If the release fails, the new tag is deleted.
+- The workflows use `go-version: 1.26.x` with `check-latest`, not `go.mod`, because the `go 1.26.0` line would install 1.26.0 and govulncheck fails on old standard library patches. Bump it there when `go.mod` moves to a new minor.
+- `cli.Version` is set by GoReleaser's ldflags. Without it `rotaseer version` falls back to the module version from the build info.
 
 ## Layout
 
 - `cmd/rotaseer`: `main` only, calls `cli.Run`.
-- `internal/cli`: every command. `cli.go` (usage and dispatch), `files.go` (keygen, encrypt, decrypt, edit), `convert.go`, `remote.go` (get-versions, put, `--source`, `--auth`).
+- `internal/cli`: every command. `cli.go` (usage and dispatch), `files.go` (keygen, encrypt, decrypt, edit), `convert.go`, `remote.go` (get-versions, put, `--source`, `--auth`), `version.go`.
 - `internal/crypt`: the encrypted file format (age plus AES-256-GCM per value plus a MAC). `internal/convert`: ESO to Rotaseer manifests, golden files in `testdata`.
 - `internal/provider`: the provider interface, `provider.Error` and the registry. One package per provider: `aws`, `azure`, `gcp`, `vault`, `fake`. `providers` wires them together.
 - `api/v1alpha1`: the `rotaseer.io` types, with hand-written deepcopy. `testdata/crds` is a copy of the CRDs from the main repo, and the type tests check the types against it.

@@ -1,0 +1,73 @@
+name: Release
+
+# Every push to main is tested, tagged with the next version and released.
+# The bump is patch unless a commit since the last release has [minor] or
+# [major] in its message. Tags pushed with GITHUB_TOKEN do not trigger other
+# workflows, so tagging and releasing happen here in one run.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: Version part to bump
+        type: choice
+        options: [auto, patch, minor, major]
+        default: auto
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    needs: ci
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Skip if main moved on
+        id: head
+        run: |
+          git fetch origin main
+          if [ "$(git rev-parse origin/main)" != "$GITHUB_SHA" ]; then
+            echo "main is at a newer commit, its own run releases it"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Next version
+        if: steps.head.outputs.skip != 'true'
+        id: version
+        env:
+          BUMP: ${{ inputs.bump || 'auto' }}
+        run: .github/scripts/next-version.sh >> "$GITHUB_OUTPUT"
+      - name: Tag
+        if: steps.head.outputs.skip != 'true' && steps.version.outputs.new == 'true'
+        run: |
+          git tag "${{ steps.version.outputs.tag }}"
+          git push origin "${{ steps.version.outputs.tag }}"
+      - uses: actions/setup-go@v6
+        if: steps.head.outputs.skip != 'true'
+        with:
+          go-version: "1.26.x"
+          check-latest: true
+      - uses: goreleaser/goreleaser-action@v6
+        if: steps.head.outputs.skip != 'true'
+        with:
+          version: "~> v2"
+          args: release --clean
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GORELEASER_CURRENT_TAG: ${{ steps.version.outputs.tag }}
+      - name: Remove the tag if the release failed
+        if: failure() && steps.version.outputs.new == 'true'
+        run: git push origin --delete "${{ steps.version.outputs.tag }}" || true
