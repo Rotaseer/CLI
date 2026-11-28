@@ -17,7 +17,7 @@ Some things must never pass through the cluster or the dashboard:
 - **Secrets in Git.** `encrypt`, `decrypt` and `edit` keep files in Git with only the values encrypted, like sops.
 - **Moving off ESO.** `convert eso` turns ESO manifests into Rotaseer ones.
 
-A rotation then goes: `rotaseer put` the new value, sync and restart from the dashboard (or with the printed commands), wait until every consumer shows the new version, then retire the old one.
+A rotation then goes: `rotaseer put` the new value, sync and restart from the dashboard (or with the commands in its rotation plan), wait until every consumer shows the new version, then retire the old one.
 
 ## Install
 
