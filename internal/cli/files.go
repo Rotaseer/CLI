@@ -17,7 +17,7 @@ import (
 
 	"filippo.io/age"
 
-	"github.com/Rotaseer/CLI/internal/crypt"
+	"github.com/Rotaseer/Controller/pkg/crypt"
 )
 
 // Environment variables read by the file commands.

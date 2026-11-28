@@ -20,10 +20,9 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/client"
 	"sigs.k8s.io/yaml"
 
-	"github.com/Rotaseer/CLI/api/v1alpha1"
-	"github.com/Rotaseer/CLI/internal/discovery"
-	"github.com/Rotaseer/CLI/internal/provider"
-	"github.com/Rotaseer/CLI/internal/provider/providers"
+	"github.com/Rotaseer/Controller/api/v1alpha1"
+	"github.com/Rotaseer/Controller/pkg/provider"
+	"github.com/Rotaseer/Controller/pkg/provider/providers"
 )
 
 // Hooks that tests replace.
@@ -33,7 +32,7 @@ var (
 )
 
 func defaultKubeClient(kubeconfig, kubeContext string) (client.Client, error) {
-	cfg, err := discovery.RestConfig(kubeconfig, kubeContext)
+	cfg, err := restConfig(kubeconfig, kubeContext)
 	if err != nil {
 		return nil, fmt.Errorf("kubernetes client: %w", err)
 	}

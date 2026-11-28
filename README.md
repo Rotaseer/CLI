@@ -7,7 +7,7 @@
 
 The `rotaseer` command line tool. It encrypts the values of YAML, JSON and dotenv files with age keys, like sops, turns External Secrets Operator manifests into Rotaseer manifests, and lists and writes versions of remote secrets through a Rotaseer source.
 
-The controller and the server that run in the cluster are not part of this repo.
+The controller and the server that run in the cluster are in [Rotaseer/Controller](https://github.com/Rotaseer/Controller).
 
 ## Install
 
@@ -60,7 +60,7 @@ rotaseer get-versions --context prod --source ClusterSecretSource/aws-prod prod/
 go test ./...
 ```
 
-`api/v1alpha1/testdata/crds` holds a copy of the Rotaseer CRDs. The tests check the Go types against it, so update it when the CRDs change.
+The providers, the encrypted file format, the ESO converter and the `rotaseer.io` types come from [Rotaseer/Controller](https://github.com/Rotaseer/Controller). To work on both at once, clone the Controller next to this repo and run `go work init . ../Controller`.
 
 ## Release
 

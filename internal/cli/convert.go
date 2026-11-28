@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/Rotaseer/CLI/internal/convert"
+	"github.com/Rotaseer/Controller/pkg/convert"
 )
 
 const convertHelp = `Usage: rotaseer convert eso [--strict] <file>

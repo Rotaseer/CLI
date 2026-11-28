@@ -14,9 +14,9 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/client"
 	"sigs.k8s.io/controller-runtime/pkg/client/fake"
 
-	"github.com/Rotaseer/CLI/api/v1alpha1"
-	"github.com/Rotaseer/CLI/internal/provider"
-	"github.com/Rotaseer/CLI/internal/provider/providers"
+	"github.com/Rotaseer/Controller/api/v1alpha1"
+	"github.com/Rotaseer/Controller/pkg/provider"
+	"github.com/Rotaseer/Controller/pkg/provider/providers"
 )
 
 type result struct {
