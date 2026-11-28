@@ -11,16 +11,16 @@ The controller and the server that run in the cluster are in [Rotaseer/Controlle
 
 ## Install
 
-Download the archive for your platform from the [releases page](https://github.com/Rotaseer/CLI/releases), check it against `checksums.txt`, and put `rotaseer` on your `PATH`. There are builds for Linux, macOS and Windows on amd64 and arm64. The repo is private, so you need access to it. With the GitHub CLI:
+Download the archive for your platform from the [releases page](https://github.com/Rotaseer/CLI-v2/releases), check it against `checksums.txt`, and put `rotaseer` on your `PATH`. There are builds for Linux, macOS and Windows on amd64 and arm64. The repo is private, so you need access to it. With the GitHub CLI:
 
 ```sh
-gh release download --repo Rotaseer/CLI --pattern '*_linux_amd64.tar.gz' --pattern checksums.txt
+gh release download --repo Rotaseer/CLI-v2 --pattern '*_linux_amd64.tar.gz' --pattern checksums.txt
 ```
 
 Or install with Go 1.26. While the repo is private, Go has to fetch it with your git credentials and skip the public module proxy:
 
 ```sh
-GOPRIVATE=github.com/Rotaseer/* go install github.com/Rotaseer/CLI/cmd/rotaseer@latest
+GOPRIVATE=github.com/Rotaseer/* go install github.com/Rotaseer/CLI-v2/cmd/rotaseer@latest
 ```
 
 Or build from a clone:

@@ -8,7 +8,7 @@ import (
 	"os/signal"
 	"syscall"
 
-	"github.com/Rotaseer/CLI/internal/cli"
+	"github.com/Rotaseer/CLI-v2/internal/cli"
 )
 
 func main() {

@@ -8,7 +8,7 @@ import (
 )
 
 // Version is set at build time with -ldflags "-X
-// github.com/Rotaseer/CLI/internal/cli.Version=v1.2.3". When it is empty the
+// github.com/Rotaseer/CLI-v2/internal/cli.Version=v1.2.3". When it is empty the
 // module version from the build info is used, which go install sets.
 var Version string
 
