@@ -61,6 +61,11 @@ jobs:
         with:
           go-version: "1.26.x"
           check-latest: true
+      - name: Check the repo token
+        if: steps.head.outputs.skip != 'true'
+        env:
+          TOKEN: ${{ secrets.ROTASEER_REPOS_TOKEN }}
+        run: test -n "$TOKEN" || { echo "::error::Secret ROTASEER_REPOS_TOKEN is missing. See README.md, CI secrets."; exit 1; }
       - name: Let Go read the private Rotaseer repos
         if: steps.head.outputs.skip != 'true'
         run: git config --global url."https://x-access-token:${{ secrets.ROTASEER_REPOS_TOKEN }}@github.com/Rotaseer/".insteadOf "https://github.com/Rotaseer/"

@@ -7,7 +7,17 @@
 
 The `rotaseer` command line tool. It encrypts the values of YAML, JSON and dotenv files with age keys, like sops, turns External Secrets Operator manifests into Rotaseer manifests, and lists and writes versions of remote secrets through a Rotaseer source.
 
-The controller and the server that run in the cluster are in [Rotaseer/Controller](https://github.com/Rotaseer/Controller).
+The controller and the server that run in the cluster are in [Rotaseer/Controller](https://github.com/Rotaseer/Controller), the dashboard in [Rotaseer/UI](https://github.com/Rotaseer/UI).
+
+## Why a CLI
+
+Some things must never pass through the cluster or the dashboard:
+
+- **Writing a new secret value.** `rotaseer put` sends it from your machine straight to the provider, with your own login. The controller then syncs it, and the dashboard shows the rotation and the proof. The dashboard can sync and restart, but it never sees or sends a value.
+- **Secrets in Git.** `encrypt`, `decrypt` and `edit` keep files in Git with only the values encrypted, like sops.
+- **Moving off ESO.** `convert eso` turns ESO manifests into Rotaseer ones.
+
+A rotation then goes: `rotaseer put` the new value, sync and restart from the dashboard (or with the printed commands), wait until every consumer shows the new version, then retire the old one.
 
 ## Install
 
@@ -67,3 +77,7 @@ The providers, the encrypted file format, the ESO converter and the `rotaseer.io
 Releases are automatic. CI runs gofmt, `go mod tidy`, `go vet`, govulncheck, `go test -race` and a GoReleaser snapshot build on every pull request. Every push to `main` runs CI, tags the next version and publishes a GitHub release with the binaries and checksums.
 
 The next version bumps the patch number. Put `[minor]` or `[major]` in a commit message (or the squash-merge title) to bump that part instead. The release workflow can also be run by hand from the Actions tab with a chosen bump.
+
+## CI secrets
+
+The Controller module is private, so CI and Dependabot need the secret `ROTASEER_REPOS_TOKEN`: a fine-grained personal access token with resource owner Rotaseer, access to the Controller, UI and CLI-v2 repos only, and Contents read only. Set it as an Actions secret and as a Dependabot secret. Without it, CI fails at the step "Check the repo token". Never use a classic token here.

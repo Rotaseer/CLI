@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-The Rotaseer CLI (`rotaseer`). Module path: `github.com/Rotaseer/CLI-v2`. It replaces Rotaseer/CLI, where nobody else could push while its owner was away. The controller, server, Helm chart and shared packages are in [Rotaseer/Controller](https://github.com/Rotaseer/Controller), the dashboard in [Rotaseer/UI](https://github.com/Rotaseer/UI).
+The Rotaseer CLI (`rotaseer`). Module path: `github.com/Rotaseer/CLI-v2`. It does the things that must not pass through the cluster or the dashboard: writing new secret values (`put`, with the person's own provider login), encrypting files for Git, and converting ESO manifests. It replaces Rotaseer/CLI, where nobody else could push while its owner was away. The controller, server, Helm chart and shared packages are in [Rotaseer/Controller](https://github.com/Rotaseer/Controller), the dashboard in [Rotaseer/UI](https://github.com/Rotaseer/UI).
 
 ## Commands
 
@@ -22,7 +22,7 @@ To use a new Controller release: `go get github.com/Rotaseer/Controller@vX.Y.Z &
 
 ## CI and releases
 
-- The Controller module is private. CI sets `GOPRIVATE=github.com/Rotaseer/*` and makes git use the `ROTASEER_REPOS_TOKEN` secret, a token that can read the Rotaseer org.
+- The Controller module is private. CI sets `GOPRIVATE=github.com/Rotaseer/*` and makes git use the `ROTASEER_REPOS_TOKEN` secret: a fine-grained token, Contents read only on Controller, UI and CLI-v2. Each job checks it first and fails with a clear message when it is missing. Dependabot reads the Controller with the same token, set as a Dependabot secret (`.github/dependabot.yml`, registry `rotaseer-github`). The org has deploy keys turned off, so they are not an option until an org owner turns them on.
 - `.github/workflows/ci.yml` runs on pull requests and is called by the release workflow: gofmt, `go mod tidy` diff, `go vet`, govulncheck, `go test -race`, and a GoReleaser snapshot build.
 - `.github/workflows/release.yml` runs on every push to `main`. It calls CI, then `.github/scripts/next-version.sh` picks the next tag (patch, or minor or major when a commit since the last tag has `[minor]` or `[major]`; v0.2.0 when there are no tags), pushes it, and GoReleaser (`.goreleaser.yaml`) publishes the release. Do not push `v*` tags by hand. A re-run on a commit that is already tagged reuses its tag. If the release fails, the new tag is deleted.
 - The workflows use `go-version: 1.26.x` with `check-latest`, not `go.mod`, because the `go 1.26.0` line would install 1.26.0 and govulncheck fails on old standard library patches. Bump it there when `go.mod` moves to a new minor.
