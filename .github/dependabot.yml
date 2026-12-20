@@ -1,17 +1,7 @@
 version: 2
-# The Controller module is private. Dependabot reads it with the Dependabot
-# secret ROTASEER_REPOS_TOKEN, the same read only token CI uses.
-registries:
-  rotaseer-github:
-    type: git
-    url: https://github.com
-    username: x-access-token
-    password: ${{secrets.ROTASEER_REPOS_TOKEN}}
 updates:
   - package-ecosystem: gomod
     directory: /
-    registries:
-      - rotaseer-github
     schedule:
       interval: weekly
     groups:

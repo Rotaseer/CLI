@@ -21,16 +21,16 @@ A rotation then goes: `rotaseer put` the new value, sync and restart from the da
 
 ## Install
 
-Download the archive for your platform from the [releases page](https://github.com/Rotaseer/CLI-v2/releases), check it against `checksums.txt`, and put `rotaseer` on your `PATH`. There are builds for Linux, macOS and Windows on amd64 and arm64. The repo is private, so you need access to it. With the GitHub CLI:
+Download the archive for your platform from the [releases page](https://github.com/Rotaseer/CLI-v2/releases), check it against `checksums.txt`, and put `rotaseer` on your `PATH`. There are builds for Linux, macOS and Windows on amd64 and arm64. With the GitHub CLI:
 
 ```sh
 gh release download --repo Rotaseer/CLI-v2 --pattern '*_linux_amd64.tar.gz' --pattern checksums.txt
 ```
 
-Or install with Go 1.26. While the repo is private, Go has to fetch it with your git credentials and skip the public module proxy:
+Or install with Go 1.26:
 
 ```sh
-GOPRIVATE=github.com/Rotaseer/* go install github.com/Rotaseer/CLI-v2/cmd/rotaseer@latest
+go install github.com/Rotaseer/CLI-v2/cmd/rotaseer@latest
 ```
 
 Or build from a clone:
@@ -78,6 +78,3 @@ Releases are automatic. CI runs gofmt, `go mod tidy`, `go vet`, govulncheck, `go
 
 The next version bumps the patch number. Put `[minor]` or `[major]` in a commit message (or the squash-merge title) to bump that part instead. The release workflow can also be run by hand from the Actions tab with a chosen bump.
 
-## CI secrets
-
-The Controller module is private, so CI and Dependabot need the secret `ROTASEER_REPOS_TOKEN`: a fine-grained personal access token with resource owner Rotaseer, access to the Controller, UI and CLI-v2 repos only, and Contents read only. Set it as an Actions secret and as a Dependabot secret. Without it, CI fails at the step "Check the repo token". Never use a classic token here.
