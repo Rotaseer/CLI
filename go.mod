@@ -3,7 +3,7 @@ module github.com/Rotaseer/CLI-v2
 go 1.26.0
 
 require (
-	filippo.io/age v1.3.2
+	filippo.io/age v1.4.0
 	github.com/Rotaseer/Controller v0.0.0-20261128012555-ebb17355b098
 	k8s.io/apimachinery v0.37.2
 	k8s.io/client-go v0.37.2
