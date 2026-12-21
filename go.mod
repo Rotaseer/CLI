@@ -1,4 +1,4 @@
-module github.com/Rotaseer/CLI-v2
+module github.com/Rotaseer/CLI
 
 go 1.26.0
 

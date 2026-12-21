@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-The Rotaseer CLI (`rotaseer`). Module path: `github.com/Rotaseer/CLI-v2`. It does the things that must not pass through the cluster or the dashboard: writing new secret values (`put`, with the person's own provider login), encrypting files for Git, and converting ESO manifests. It replaces Rotaseer/CLI, where nobody else could push while its owner was away. The controller, server, Helm chart and shared packages are in [Rotaseer/Controller](https://github.com/Rotaseer/Controller), the dashboard in [Rotaseer/UI](https://github.com/Rotaseer/UI).
+The Rotaseer CLI (`rotaseer`). Module path: `github.com/Rotaseer/CLI`. It does the things that must not pass through the cluster or the dashboard: writing new secret values (`put`, with the person's own provider login), encrypting files for Git, and converting ESO manifests. The controller, server, Helm chart and shared packages are in [Rotaseer/Controller](https://github.com/Rotaseer/Controller), the dashboard in [Rotaseer/UI](https://github.com/Rotaseer/UI).
 
 ## Commands
 

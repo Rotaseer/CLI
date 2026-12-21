@@ -10,7 +10,7 @@ builds:
     flags:
       - -trimpath
     ldflags:
-      - -s -w -X github.com/Rotaseer/CLI-v2/internal/cli.Version=v{{ .Version }}
+      - -s -w -X github.com/Rotaseer/CLI/internal/cli.Version=v{{ .Version }}
     goos: [linux, darwin, windows]
     goarch: [amd64, arm64]
     mod_timestamp: "{{ .CommitTimestamp }}"
