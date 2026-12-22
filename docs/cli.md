@@ -211,6 +211,7 @@ With `--encrypted-regex`, decrypt rejects a plaintext value under a key that sho
 - One YAML document per file, and the top level must be a map. Anchors and aliases, complex keys, duplicate keys and tags other than str, int, float, bool, timestamp and null are rejected.
 - YAML styles are normalized on decrypt. Strings with a newline come back in literal block style.
 - Dotenv quoting is normalized: single quotes when needed, double quotes for newlines. Multi-line quoted dotenv values are not supported.
+- Dotenv unquoted values lose leading and trailing spaces, quote a value to keep them. In double quotes, `\n`, `\r`, `\t`, `\\` and `\"` are escapes, any other backslash is kept as is.
 - Hybrid `age1pq1` recipients are accepted, but `keygen` only creates X25519 identities.
 - `edit` cannot clear editor swap or backup files, or copies the filesystem or SSD keeps. If the process is killed with SIGKILL, the 0600 temp folder stays behind.
 
