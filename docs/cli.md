@@ -1,6 +1,6 @@
 # CLI
 
-Every command runs locally. The controller and the server that run in the cluster live in the main Rotaseer repo.
+Every command runs locally. The controller and the server that run in the cluster live in the [Rotaseer/Controller](https://github.com/Rotaseer/Controller) repo.
 
 ```
 Usage: rotaseer <command> [flags]

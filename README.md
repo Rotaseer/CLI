@@ -11,7 +11,7 @@ The controller and the server that run in the cluster are in [Rotaseer/Controlle
 
 ## Why a CLI
 
-Some things must never pass through the cluster or the dashboard:
+These jobs stay out of the cluster and the dashboard:
 
 - **Writing a new secret value.** `rotaseer put` sends it from your machine straight to the provider, with your own login. The controller then syncs it, and the dashboard shows the rotation and the proof. The dashboard can sync and restart, but it never sees or sends a value.
 - **Secrets in Git.** `encrypt`, `decrypt` and `edit` keep files in Git with only the values encrypted, like sops.
